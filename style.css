@@ -1,0 +1,260 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Patrick Hand', cursive;
+            background-color: #f5f1e6;
+            background-image: linear-gradient(#e8e3d5 1px, transparent 1px), 
+                              linear-gradient(90deg, #e8e3d5 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #8b4513;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+        }
+
+        .header::after {
+            content: "";
+            display: block;
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #8b4513, transparent);
+            margin: 0 auto;
+        }
+
+        .notebook {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            position: relative;
+            border-left: 12px solid #8b4513;
+            margin-bottom: 30px;
+        }
+
+        .notebook::before {
+            content: "";
+            position: absolute;
+            left: -12px;
+            top: 0;
+            bottom: 0;
+            width: 12px;
+            background: repeating-linear-gradient(
+                to bottom,
+                #8b4513,
+                #8b4513 10px,
+                #f5f1e6 10px,
+                #f5f1e6 20px
+            );
+            border-radius: 4px 0 0 4px;
+        }
+
+        .note-form {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #f9f7f0;
+            border-radius: 6px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #8b4513;
+        }
+
+        .note-title, .note-content {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d4c9b1;
+            border-radius: 4px;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.1rem;
+            background-color: #fffdf7;
+            transition: all 0.3s ease;
+        }
+
+        .note-title:focus, .note-content:focus {
+            outline: none;
+            border-color: #8b4513;
+            box-shadow: 0 0 0 2px rgba(139, 69, 19, 0.2);
+        }
+
+        .note-content {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .add-btn {
+            background-color: #8b4513;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .add-btn:hover {
+            background-color: #6b3410;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(139, 69, 19, 0.3);
+        }
+
+        .notes-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .note-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: all 0.3s ease;
+            border-top: 6px solid;
+            overflow: hidden;
+        }
+
+        .note-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .note-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 20px 20px 0;
+            border-color: transparent rgba(0, 0, 0, 0.05) transparent transparent;
+        }
+
+        .note-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: #5a3921;
+            border-bottom: 1px dashed #d4c9b1;
+            padding-bottom: 8px;
+        }
+
+        .note-card p {
+            font-size: 1.1rem;
+            color: #444;
+            margin-bottom: 20px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .note-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .edit-btn, .delete-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .edit-btn {
+            background-color: #e9d8b6;
+            color: #5a3921;
+        }
+
+        .edit-btn:hover {
+            background-color: #d4c19a;
+        }
+
+        .delete-btn {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .delete-btn:hover {
+            background-color: #f1b0b7;
+        }
+
+        .timestamp {
+            font-size: 0.85rem;
+            color: #8a7f6d;
+            margin-top: 10px;
+            text-align: right;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #8a7f6d;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #d4c9b1;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .notes-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+        }
